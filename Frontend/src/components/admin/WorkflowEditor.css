@@ -1,0 +1,407 @@
+.workflow-editor {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border-radius: 15px;
+  padding: 30px;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.workflow-header {
+  margin-bottom: 30px;
+}
+
+.workflow-header h2 {
+  color: #2c3e50;
+  margin-bottom: 15px;
+  font-size: 2rem;
+}
+
+.workflow-header p {
+  color: #7f8c8d;
+  font-size: 1.1rem;
+  max-width: 600px;
+}
+
+.workflow-steps-container {
+  display: flex;
+  gap: 30px;
+}
+
+/* Step Navigation */
+.step-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 200px;
+}
+
+.step-indicator {
+  background: white;
+  border-radius: 12px;
+  padding: 20px 15px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  border: 2px solid transparent;
+}
+
+.step-indicator:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.step-indicator.active {
+  border-color: #3498db;
+  background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+  color: white;
+  box-shadow: 0 8px 25px rgba(52, 152, 219, 0.3);
+}
+
+.step-number {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.step-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.add-step-indicator {
+  background: linear-gradient(135deg, #27ae60 0%, #219653 100%);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 20px 15px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 5px 15px rgba(39, 174, 96, 0.3);
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.add-step-indicator:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(39, 174, 96, 0.4);
+}
+
+/* Step Configuration */
+.step-configuration {
+  flex: 1;
+}
+
+.workflow-step {
+  background: white;
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.step-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #eee;
+}
+
+.step-header h3 {
+  color: #2c3e50;
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.remove-step-btn {
+  background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+}
+
+.remove-step-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(231, 76, 60, 0.4);
+}
+
+.step-content .form-group {
+  margin-bottom: 25px;
+}
+
+.step-content .form-group label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: 600;
+  color: #2c3e50;
+  font-size: 1.1rem;
+}
+
+.role-select,
+.percentage-input,
+.approver-select {
+  width: 100%;
+  padding: 15px;
+  border: 2px solid #ddd;
+  border-radius: 10px;
+  font-size: 16px;
+  transition: all 0.2s ease;
+}
+
+.role-select:focus,
+.percentage-input:focus,
+.approver-select:focus {
+  outline: none;
+  border-color: #3498db;
+  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+}
+
+.radio-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  padding: 15px;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+  border: 2px solid #eee;
+}
+
+.radio-label:hover {
+  background: rgba(52, 152, 219, 0.05);
+  border-color: #3498db;
+}
+
+.radio-label input[type="radio"] {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+}
+
+.radio-text {
+  font-weight: 500;
+  color: #2c3e50;
+}
+
+.condition-options {
+  background: white;
+  border-radius: 12px;
+  padding: 25px;
+  border: 1px solid #eee;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.condition-options h4 {
+  color: #2c3e50;
+  margin-bottom: 20px;
+  font-size: 1.2rem;
+}
+
+.condition-options .form-group {
+  margin-bottom: 20px;
+}
+
+.condition-input {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 15px;
+  margin-left: 30px;
+}
+
+.percentage-input {
+  width: 120px;
+}
+
+.percentage-label {
+  color: #7f8c8d;
+  font-weight: 500;
+}
+
+/* Visual Representation */
+.visual-representation {
+  background: white;
+  border-radius: 12px;
+  padding: 25px;
+  border: 1px solid #eee;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+  margin-top: 20px;
+}
+
+.visual-representation h4 {
+  color: #2c3e50;
+  margin-bottom: 20px;
+  font-size: 1.2rem;
+}
+
+.rule-preview {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+  padding: 20px;
+  background: rgba(52, 152, 219, 0.05);
+  border-radius: 10px;
+  border: 1px dashed #3498db;
+}
+
+.rule-condition {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: white;
+  padding: 10px 15px;
+  border-radius: 20px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.condition-value {
+  font-weight: 700;
+  color: #3498db;
+}
+
+.condition-text {
+  color: #7f8c8d;
+}
+
+.rule-operator {
+  background: #f39c12;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.rule-action {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.action-text {
+  color: #7f8c8d;
+  font-weight: 500;
+}
+
+.action-value {
+  font-weight: 700;
+  color: #27ae60;
+  background: rgba(39, 174, 96, 0.1);
+  padding: 5px 15px;
+  border-radius: 20px;
+}
+
+.workflow-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 15px;
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 2px solid #eee;
+}
+
+/* Remove all complex animations */
+.animated-card {
+  animation: none;
+}
+
+/* Responsive design */
+@media (max-width: 1024px) {
+  .workflow-steps-container {
+    flex-direction: column;
+  }
+  
+  .step-navigation {
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  
+  .step-indicator {
+    flex: 1;
+    min-width: 120px;
+  }
+}
+
+@media (max-width: 768px) {
+  .workflow-editor {
+    padding: 20px;
+  }
+  
+  .workflow-header h2 {
+    font-size: 1.6rem;
+  }
+  
+  .workflow-step {
+    padding: 20px;
+  }
+  
+  .step-header h3 {
+    font-size: 1.3rem;
+  }
+  
+  .condition-input {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-left: 0;
+    gap: 10px;
+  }
+  
+  .percentage-input {
+    width: 100%;
+  }
+  
+  .workflow-actions {
+    flex-direction: column;
+  }
+  
+  .btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .workflow-editor {
+    padding: 15px;
+  }
+  
+  .workflow-header h2 {
+    font-size: 1.4rem;
+  }
+  
+  .step-indicator {
+    min-width: 100px;
+    padding: 15px 10px;
+  }
+  
+  .step-number {
+    font-size: 1.2rem;
+  }
+  
+  .step-label {
+    font-size: 0.8rem;
+  }
+  
+  .rule-preview {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}

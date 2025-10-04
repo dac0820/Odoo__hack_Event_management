@@ -1,0 +1,102 @@
+1. Introduction
+This document outlines the detailed requirements for building a comprehensive expense management system. The system will feature a FastAPI backend and a PostgreSQL database, with a focus on advanced financial tracking, multi-level approvals, and distinct user roles.
+
+2. Core Features & Technology Stack
+Backend Framework: FastAPI
+
+Database: PostgreSQL
+
+Authentication: JWT (JSON Web Tokens) for secure user authentication and authorization based on roles.
+
+Roles & Permissions:
+
+
+Admin: Manages users, roles, company settings, and approval rules. The Admin can also override approvals.
+
+Finance Manager: Manages all company finances, including salaries, income, and expenses. They have the authority to approve expenses and view all financial records.
+
+
+Manager: Approves or rejects expenses submitted by their team.
+
+
+Employee: Submits expense claims and tracks their own expense status.
+
+3. Advanced Functionality
+Dynamic Employee Management: The system will support three distinct employee types, each with a unique salary structure:
+
+Permanent: Assigned a fixed, recurring salary.
+
+Contract-based: Payment is managed by the Admin.
+
+Intern: Receives a stipend, which is assigned and managed by the Manager.
+
+The Finance Manager will have a dashboard to view and manage salaries for all employee types.
+
+Multi-level & Conditional Approval Workflow:
+
+Expenses are first approved by the employee's manager. If multiple approvers are assigned, the Admin can define their sequence.
+
+The system supports conditional rules, including:
+
+
+Percentage Rule: For example, if 60% of approvers approve, the expense is approved.
+
+
+Specific Approver Rule: For example, if the CFO approves, the expense is auto-approved.
+
+
+Hybrid Rule: A combination of both rules.
+
+An expense moves to the next approver only after the current one approves or rejects it.
+
+Financial Analytics & Reporting:
+
+The Finance Manager will have an advanced analytics dashboard.
+
+The system will track both income and expenses.
+
+The data can be filtered and analyzed by day, month, quarter, and year to provide a clear overview of the company's financial health.
+
+Analytics will include expense breakdown by category and profit/loss statements.
+
+4. Database Schema
+The PostgreSQL database will include the following key tables:
+
+Users: user_id, name, email, hashed_password, role, employee_type.
+
+Companies: company_id, name, default_currency.
+
+Expenses: expense_id, employee_id, amount, currency, category, description, date, status (e.g., Pending, Approved, Rejected).
+
+ApprovalFlows: flow_id, expense_id, approver_id, step_number, status.
+
+Salaries: salary_id, user_id, amount, payment_frequency, start_date, end_date.
+
+FinancialRecords: record_id, type (Income/Expense), amount, date, category.
+
+5. API Endpoints
+Authentication: /signup, /login.
+
+Expense Management:
+
+POST /expenses: Submit a new expense.
+
+GET /expenses/my-expenses: View personal expense history.
+
+GET /expenses/pending-approvals: View expenses awaiting approval.
+
+PUT /expenses/{id}/approve, PUT /expenses/{id}/reject: Approve/reject an expense.
+
+User & Role Management (Admin only):
+
+POST /users: Create a new user.
+
+PUT /users/{id}/role: Update a user's role.
+
+Financial & Salary Management (Finance Manager only):
+
+GET /analytics: Get financial analytics data.
+
+GET /salaries: View all employee salaries.
+
+POST /salaries/permanent, PUT /salaries/contract, PUT /salaries/intern: Manage salaries by employee type.

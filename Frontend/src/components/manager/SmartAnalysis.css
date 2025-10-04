@@ -1,0 +1,67 @@
+.smart-analysis {
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+}
+
+.analysis-header {
+  margin-bottom: 30px;
+}
+
+.analysis-header h2 {
+  color: #2c3e50;
+  margin-bottom: 10px;
+}
+
+.analysis-header p {
+  color: #7f8c8d;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+  gap: 20px;
+}
+
+.chart-card {
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.05);
+}
+
+.chart-card h3 {
+  color: #2c3e50;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.chart-container {
+  margin-bottom: 15px;
+}
+
+.heatmap-container,
+.pie-container,
+.line-container,
+.bar-container {
+  height: 300px;
+}
+
+.chart-description {
+  color: #7f8c8d;
+  font-size: 0.9rem;
+  text-align: center;
+  margin: 0;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .chart-card {
+    padding: 15px;
+  }
+}

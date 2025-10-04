@@ -1,0 +1,7 @@
+db_config = {
+    "dbname": "railway",
+    "user": "postgres",
+    "password": "YNffzDlynZbgeBnSJHtDfnwwmarQjfLy",  # replace with your Railway password
+    "host": "yamanote.proxy.rlwy.net",
+    "port": "51685"
+}

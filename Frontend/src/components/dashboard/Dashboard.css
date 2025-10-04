@@ -1,0 +1,221 @@
+.dashboard {
+  padding: 20px;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.dashboard-title {
+  color: #2c3e50;
+  margin-bottom: 30px;
+  font-size: 2rem;
+  position: relative;
+  padding-bottom: 15px;
+}
+
+.dashboard-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+  border-radius: 2px;
+}
+
+.dashboard {
+    padding: 2rem;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.stat-card, .stat-card-large {
+    background-color: #fff;
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.stat-card-large {
+    grid-column: span 2;
+}
+
+.stat-card h3 {
+    margin-top: 0;
+}
+
+.stat-card p {
+    font-size: 2rem;
+    font-weight: bold;
+    margin: 0;
+}
+
+.loading-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+.loading-spinner {
+    border: 4px solid rgba(0, 0, 0, 0.1);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border-left-color: #09f;
+    animation: spin 1s ease infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+
+.loading-text {
+  color: #7f8c8d;
+  font-size: 1.1rem;
+  margin-bottom: 30px;
+}
+
+/* Remove all complex animations */
+.animated-card-1,
+.animated-card-2,
+.animated-card-3,
+.animated-card-4,
+.animated-item-1,
+.animated-item-2,
+.animated-item-3,
+.animated-row-1,
+.animated-row-2,
+.animated-row-3,
+.animated-button-1,
+.animated-button-2,
+.animated-button-3,
+.animated-slide-in-left {
+  animation: none;
+  opacity: 1;
+  transform: none;
+}
+
+/* Remove bounce animation from stat-icon */
+.stat-icon {
+  animation: none;
+}
+
+/* Remove pulse animation from stat-value */
+.stat-value {
+  animation: none;
+}
+
+/* Remove pulse animation from urgent status badge */
+.status-badge.urgent {
+  animation: none;
+}
+
+/* Remove shimmer animation */
+.skeleton-card {
+  animation: none;
+  background: #f0f0f0;
+}
+
+.loading-skeletons {
+  display: none;
+}
+
+/* Responsive design */
+@media (max-width: 1024px) {
+  .dashboard-grid {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+  }
+  
+  .dashboard-title {
+    font-size: 1.8rem;
+  }
+  
+  .stat-value {
+    font-size: 1.8rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard {
+    padding: 15px;
+  }
+  
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  
+  .dashboard-title {
+    font-size: 1.6rem;
+    margin-bottom: 20px;
+  }
+  
+  .card {
+    padding: 20px;
+  }
+  
+  .stat-value {
+    font-size: 1.6rem;
+  }
+  
+  .action-buttons {
+    flex-direction: column;
+  }
+  
+  .action-btn {
+    min-width: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard {
+    padding: 10px;
+  }
+  
+  .dashboard-title {
+    font-size: 1.4rem;
+  }
+  
+  .stat-icon {
+    font-size: 2rem;
+  }
+  
+  .stat-value {
+    font-size: 1.4rem;
+  }
+  
+  .approval-table th,
+  .approval-table td {
+    padding: 10px 8px;
+    font-size: 0.9rem;
+  }
+  
+  .activity-item {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .activity-icon {
+    margin-right: 0;
+  }
+}

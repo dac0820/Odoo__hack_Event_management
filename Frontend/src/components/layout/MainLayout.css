@@ -1,0 +1,93 @@
+.main-layout {
+  display: flex;
+  min-height: 100vh;
+  animation: fadeIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.content-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin-left: 250px;
+  transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: slideInRight 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.main-content {
+  flex: 1;
+  padding: 20px;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  min-height: calc(100vh - 80px);
+  margin-top: 80px;
+  animation: slideInUp 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Collapsed sidebar styles */
+.main-layout.sidebar-collapsed .content-area {
+  margin-left: 70px;
+}
+
+/* Page transition animations */
+.page-transition-enter {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.page-transition-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 300ms, transform 300ms;
+}
+
+.page-transition-exit {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.page-transition-exit-active {
+  opacity: 0;
+  transform: translateY(-20px);
+  transition: opacity 300ms, transform 300ms;
+}
+
+/* Responsive design */
+@media (max-width: 1024px) {
+  .content-area {
+    margin-left: 200px;
+  }
+  
+  .main-layout.sidebar-collapsed .content-area {
+    margin-left: 70px;
+  }
+}
+
+@media (max-width: 768px) {
+  .content-area {
+    margin-left: 70px;
+  }
+  
+  .main-content {
+    padding: 15px;
+    margin-top: 70px;
+  }
+  
+  .main-layout.sidebar-collapsed .content-area {
+    margin-left: 70px;
+  }
+}
+
+@media (max-width: 480px) {
+  .content-area {
+    margin-left: 60px;
+  }
+  
+  .main-content {
+    padding: 10px;
+    margin-top: 60px;
+  }
+  
+  .main-layout.sidebar-collapsed .content-area {
+    margin-left: 60px;
+  }
+}
